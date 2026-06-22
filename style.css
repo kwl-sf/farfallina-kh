@@ -1,0 +1,715 @@
+/* Reset & Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+    background: #fafafa;
+    color: #262626;
+    transition: background 0.3s, color 0.3s;
+    min-height: 100vh;
+}
+
+.container {
+    max-width: 935px;
+    margin: 0 auto;
+    padding: 0 16px 20px;
+}
+
+/* Dark Mode */
+body.dark-mode {
+    background: #121212;
+    color: #e0e0e0;
+}
+
+body.dark-mode .profile {
+    background: #1e1e1e;
+    border-color: #333;
+}
+
+body.dark-mode .filter-btn {
+    background: #2d2d2d;
+    color: #e0e0e0;
+}
+
+body.dark-mode .filter-btn.active {
+    background: #4CAF50;
+    color: white;
+}
+
+body.dark-mode .modal-content {
+    background: #1e1e1e;
+    color: #e0e0e0;
+}
+
+body.dark-mode .post-overlay {
+    background: rgba(0,0,0,0.7);
+}
+
+body.dark-mode .login-box {
+    background: #1e1e1e;
+    border-color: #333;
+}
+
+body.dark-mode .login-box input {
+    background: #2d2d2d;
+    border-color: #444;
+    color: #e0e0e0;
+}
+
+body.dark-mode .login-link {
+    color: #e0e0e0;
+}
+
+body.dark-mode .login-link:hover {
+    background: rgba(255,255,255,0.05);
+}
+
+/* Header */
+header {
+    background: white;
+    border-bottom: 1px solid #dbdbdb;
+    padding: 12px 0;
+    margin-bottom: 20px;
+    transition: background 0.3s;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    backdrop-filter: blur(10px);
+}
+
+body.dark-mode header {
+    background: #1a1a1a;
+    border-color: #333;
+}
+
+.header-content {
+    max-width: 935px;
+    margin: 0 auto;
+    padding: 0 16px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo h1 {
+    font-size: 22px;
+    font-weight: 300;
+    letter-spacing: -0.5px;
+}
+
+.header-actions {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.theme-btn, .add-btn, .logout-btn, .login-link {
+    background: none;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    padding: 8px 12px;
+    border-radius: 50%;
+    transition: all 0.3s;
+    color: #262626;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 42px;
+    height: 42px;
+    text-decoration: none;
+}
+
+body.dark-mode .theme-btn,
+body.dark-mode .add-btn,
+body.dark-mode .logout-btn,
+body.dark-mode .login-link {
+    color: #e0e0e0;
+}
+
+.theme-btn:hover, .add-btn:hover, .logout-btn:hover, .login-link:hover {
+    background: rgba(0,0,0,0.05);
+}
+
+body.dark-mode .theme-btn:hover,
+body.dark-mode .add-btn:hover,
+body.dark-mode .logout-btn:hover,
+body.dark-mode .login-link:hover {
+    background: rgba(255,255,255,0.05);
+}
+
+.add-btn {
+    background: #4CAF50;
+    color: white !important;
+}
+
+.add-btn:hover {
+    background: #45a049 !important;
+    transform: scale(1.05);
+}
+
+.logout-btn {
+    color: #ff4444 !important;
+}
+
+.logout-btn:hover {
+    background: rgba(255,68,68,0.1) !important;
+}
+
+.login-link {
+    color: #4CAF50 !important;
+}
+
+.login-link:hover {
+    background: rgba(76,175,80,0.1) !important;
+}
+
+/* Login Modal */
+.login-box {
+    background: white;
+    border: 1px solid #dbdbdb;
+    border-radius: 12px;
+    padding: 40px 30px;
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+    transition: background 0.3s, border-color 0.3s;
+}
+
+.login-icon {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+.login-box h2 {
+    margin-bottom: 25px;
+    font-weight: 300;
+}
+
+.login-box .form-group {
+    margin-bottom: 15px;
+}
+
+.login-box input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #dbdbdb;
+    border-radius: 8px;
+    font-size: 15px;
+    transition: border-color 0.3s;
+}
+
+.login-box input:focus {
+    outline: none;
+    border-color: #4CAF50;
+}
+
+.login-btn {
+    width: 100%;
+    padding: 12px;
+    background: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.login-btn:hover {
+    background: #45a049;
+}
+
+.login-hint {
+    margin-top: 20px;
+    font-size: 13px;
+    color: #8e8e8e;
+    line-height: 1.6;
+}
+
+.error-message {
+    background: #ffebee;
+    color: #c62828;
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 15px;
+    font-size: 14px;
+}
+
+.success-message {
+    background: #e8f5e9;
+    color: #2e7d32;
+    padding: 12px 16px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    text-align: center;
+    animation: fadeIn 0.5s;
+}
+
+/* Profile */
+.profile {
+    background: white;
+    border-radius: 12px;
+    padding: 25px;
+    margin-bottom: 25px;
+    border: 1px solid #dbdbdb;
+    transition: background 0.3s, border-color 0.3s;
+}
+
+.profile-header {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    flex-wrap: wrap;
+}
+
+.profile-avatar img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid #4CAF50;
+}
+
+.profile-info {
+    flex: 1;
+    min-width: 200px;
+}
+
+.profile-name-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.profile-info h2 {
+    font-size: 26px;
+    font-weight: 300;
+}
+
+.admin-badge {
+    background: #4CAF50;
+    color: white;
+    font-size: 11px;
+    padding: 2px 10px;
+    border-radius: 12px;
+    font-weight: 600;
+}
+
+.bio {
+    font-size: 15px;
+    margin: 8px 0;
+    color: #8e8e8e;
+}
+
+body.dark-mode .bio {
+    color: #aaa;
+}
+
+.profile-stats {
+    margin: 8px 0;
+}
+
+.profile-stats strong {
+    font-weight: 600;
+}
+
+.insta-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+    color: white;
+    padding: 8px 18px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 500;
+    transition: transform 0.3s;
+    font-size: 14px;
+    margin-top: 5px;
+}
+
+.insta-link:hover {
+    transform: scale(1.05);
+}
+
+/* Filters */
+.filters {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+    justify-content: center;
+}
+
+.filter-btn {
+    padding: 6px 16px;
+    border: none;
+    border-radius: 20px;
+    background: #efefef;
+    cursor: pointer;
+    transition: all 0.3s;
+    font-size: 13px;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.filter-btn:hover {
+    transform: translateY(-2px);
+}
+
+.filter-btn.active {
+    background: #4CAF50;
+    color: white;
+}
+
+/* Posts Grid */
+.posts-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 3px;
+}
+
+.post-item {
+    position: relative;
+    aspect-ratio: 1;
+    overflow: hidden;
+    cursor: pointer;
+    background: #f0f0f0;
+}
+
+.post-item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s;
+}
+
+.post-item:hover img {
+    transform: scale(1.03);
+}
+
+.post-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.post-item:hover .post-overlay,
+.post-item:active .post-overlay {
+    opacity: 1;
+}
+
+.post-actions {
+    color: white;
+    font-size: 16px;
+    display: flex;
+    gap: 20px;
+}
+
+.post-actions span {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.post-actions i {
+    font-size: 20px;
+}
+
+.delete-btn {
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.delete-btn:hover {
+    color: #ff4444;
+}
+
+/* Empty State */
+.empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    padding: 60px 20px;
+    color: #8e8e8e;
+}
+
+.empty-state i {
+    font-size: 48px;
+    margin-bottom: 15px;
+}
+
+/* Modal */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: rgba(0,0,0,0.7);
+    justify-content: center;
+    align-items: center;
+    animation: fadeIn 0.3s;
+    padding: 20px;
+}
+
+.modal.show {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    max-width: 500px;
+    width: 100%;
+    max-height: 90vh;
+    overflow-y: auto;
+    position: relative;
+    animation: slideUp 0.3s;
+}
+
+body.dark-mode .modal-content {
+    background: #1e1e1e;
+}
+
+.close-modal {
+    position: absolute;
+    top: 12px;
+    right: 16px;
+    font-size: 28px;
+    cursor: pointer;
+    color: #8e8e8e;
+    transition: color 0.3s;
+    line-height: 1;
+}
+
+.close-modal:hover {
+    color: #262626;
+}
+
+body.dark-mode .close-modal:hover {
+    color: #e0e0e0;
+}
+
+/* Form */
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    font-weight: 500;
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+    padding: 10px 12px;
+    border: 1px solid #dbdbdb;
+    border-radius: 8px;
+    font-size: 14px;
+    font-family: inherit;
+    background: white;
+    color: #262626;
+    transition: border-color 0.3s;
+}
+
+body.dark-mode .form-group input,
+body.dark-mode .form-group textarea,
+body.dark-mode .form-group select {
+    background: #2d2d2d;
+    border-color: #444;
+    color: #e0e0e0;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: #4CAF50;
+}
+
+.submit-btn {
+    width: 100%;
+    padding: 12px;
+    background: #4CAF50;
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 16px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.3s;
+}
+
+.submit-btn:hover {
+    background: #45a049;
+}
+
+/* Post Detail */
+.post-detail-content {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.post-detail-content img {
+    width: 100%;
+    border-radius: 8px;
+    max-height: 400px;
+    object-fit: cover;
+}
+
+.post-detail-content .detail-info {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.post-detail-content .detail-category {
+    color: #4CAF50;
+    font-weight: 500;
+}
+
+.post-detail-content .detail-location {
+    color: #8e8e8e;
+    font-size: 14px;
+}
+
+.post-detail-content .detail-date {
+    color: #8e8e8e;
+    font-size: 12px;
+}
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes slideUp {
+    from { transform: translateY(30px); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .profile-header {
+        flex-direction: column;
+        text-align: center;
+        gap: 15px;
+    }
+    
+    .profile-name-row {
+        justify-content: center;
+    }
+    
+    .profile-avatar img {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .profile-info h2 {
+        font-size: 22px;
+    }
+    
+    .posts-grid {
+        gap: 2px;
+    }
+    
+    .modal-content {
+        padding: 20px;
+        margin: 10px;
+    }
+    
+    .header-content {
+        padding: 0 12px;
+    }
+    
+    .logo h1 {
+        font-size: 18px;
+    }
+    
+    .theme-btn, .add-btn, .logout-btn, .login-link {
+        width: 36px;
+        height: 36px;
+        font-size: 17px;
+        padding: 6px;
+    }
+    
+    .filters {
+        gap: 6px;
+    }
+    
+    .filter-btn {
+        font-size: 12px;
+        padding: 5px 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .posts-grid {
+        gap: 2px;
+    }
+    
+    .profile {
+        padding: 16px;
+    }
+    
+    .login-box {
+        padding: 25px 20px;
+    }
+    
+    .container {
+        padding: 0 8px 12px;
+    }
+    
+    .post-actions {
+        font-size: 14px;
+        gap: 15px;
+    }
+    
+    .post-actions i {
+        font-size: 17px;
+    }
+}
+
+/* Touch device improvements */
+@media (hover: none) {
+    .post-overlay {
+        opacity: 0;
+    }
+    
+    .post-item:active .post-overlay {
+        opacity: 1;
+    }
+    
+    .filter-btn:hover {
+        transform: none;
+    }
+    
+    .insta-link:hover {
+        transform: none;
+    }
+}
